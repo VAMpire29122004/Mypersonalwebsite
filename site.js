@@ -1,5 +1,5 @@
 // List the files you put in assets/sidebar_bg
-const PHOTOS = ["1.jpg","2.jpg","3.jpg"];
+const PHOTOS = ["1.JPG","2.JPG","3.JPG"];
 const side = document.getElementById("side");
 let n = 0;
 const show = () => side.style.setProperty("--bg", `url("assets/sidebar_bg/${PHOTOS[n++ % PHOTOS.length]}")`);
