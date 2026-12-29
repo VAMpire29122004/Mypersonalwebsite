@@ -23,6 +23,8 @@ const DATA = {
   ["sn7","Building Footprint Detection, SN7","U-Net building segmentation and urban growth tracking in satellite imagery.",["Machine learning","Geospatial"],app("sn7buildingdetection")]]
 };
 
+DATA.featured = ["openftir","pdc","digits"].map(id => DATA.personal.find(p => p[0] === id));
+
 const tiles = document.getElementById("tiles");
 if (tiles) {
   const list = DATA[tiles.dataset.set], filters = document.getElementById("filters");
@@ -31,9 +33,9 @@ if (tiles) {
       `<article><img src="assets/covers/${id}.jpg" alt="" onerror="this.remove()"><h3>${title}</h3>
       ${status ? `<p><b>${status}</b></p>` : ""}<p>${text}</p><p><i>${tags.join(", ")}</i></p>
       ${url ? `<a href="${url}">${status ? "Read the paper" : "Open live app (may take a minute to wake)"}</a>` : ""}</article>`).join("");
-    [...filters.children].forEach(b => b.setAttribute("aria-pressed", b.textContent === tag));
+    [...(filters?.children || [])].forEach(b => b.setAttribute("aria-pressed", b.textContent === tag));
   };
-  ["All", ...new Set(list.flatMap(p => p[3]))].forEach(t => {
+  if (filters) ["All", ...new Set(list.flatMap(p => p[3]))].forEach(t => {
     const b = document.createElement("button"); b.textContent = t; b.onclick = () => draw(t); filters.append(b);
   });
   draw("All");
